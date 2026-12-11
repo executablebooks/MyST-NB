@@ -74,7 +74,7 @@
                     plt.plot([1, 2, 3])
                     glue("key_plt", plt.gcf(), display=False)
             <container classes="cell_output" nb_element="cell_code_output">
-                <image candidates="{'*': '_build/jupyter_execute/8b394c6cdc09dc10c73e2d5f785aedc8eee615a4d219218f09d6732f7f8ef150.png'}" uri="_build/jupyter_execute/8b394c6cdc09dc10c73e2d5f785aedc8eee615a4d219218f09d6732f7f8ef150.png">
+                <image candidates="{'*': '_build/jupyter_execute/<hash>.png'}" uri="_build/jupyter_execute/<hash>.png">
         <section ids="referencing-the-figs" names="referencing\ the\ figs">
             <title>
                 Referencing the figs
@@ -82,7 +82,7 @@
                 <inline classes="output text_plain">
                     ‘text1’
                 , 
-                <image candidates="{'*': '_build/jupyter_execute/8b394c6cdc09dc10c73e2d5f785aedc8eee615a4d219218f09d6732f7f8ef150.png'}" uri="_build/jupyter_execute/8b394c6cdc09dc10c73e2d5f785aedc8eee615a4d219218f09d6732f7f8ef150.png">
+                <image candidates="{'*': '_build/jupyter_execute/<hash>.png'}" uri="_build/jupyter_execute/<hash>.png">
             <raw classes="output text_html" format="html" xml:space="preserve">
                 <div>
                 <style scoped>
@@ -130,14 +130,14 @@
                 and formatted 
                 <inline classes="pasted-text">
                     3.14
-            <image candidates="{'*': '_build/jupyter_execute/8b394c6cdc09dc10c73e2d5f785aedc8eee615a4d219218f09d6732f7f8ef150.png'}" uri="_build/jupyter_execute/8b394c6cdc09dc10c73e2d5f785aedc8eee615a4d219218f09d6732f7f8ef150.png">
+            <image candidates="{'*': '_build/jupyter_execute/<hash>.png'}" uri="_build/jupyter_execute/<hash>.png">
             <paragraph>
                 and 
                 <inline classes="pasted-text">
                     undisplayed
                  inline…
             <figure ids="abc" names="abc">
-                <image candidates="{'*': '_build/jupyter_execute/8b394c6cdc09dc10c73e2d5f785aedc8eee615a4d219218f09d6732f7f8ef150.png'}" uri="_build/jupyter_execute/8b394c6cdc09dc10c73e2d5f785aedc8eee615a4d219218f09d6732f7f8ef150.png">
+                <image candidates="{'*': '_build/jupyter_execute/<hash>.png'}" uri="_build/jupyter_execute/<hash>.png">
                 <caption>
                     A caption….
                     
