@@ -319,6 +319,14 @@ class FileRegression:
         for ig in self.ignores:
             data = re.sub(ig, "", data)
 
+        # Normalize SHA-256 content hashes in generated PNG filenames so tests
+        # do not break on minor Matplotlib / FreeType rendering differences.
+        data = re.sub(
+            r"(_build/jupyter_execute/)[0-9a-f]{64}(\.png)",
+            r"\1<hash>\2",
+            data,
+        )
+
         if docutils.__version_info__ < (0, 22):
             data = data.replace('linenos="False"', 'linenos="0"')
             data = data.replace('nowrap="False"', 'nowrap="0"')
