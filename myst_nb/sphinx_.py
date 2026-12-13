@@ -27,6 +27,7 @@ from sphinx.util.docutils import SphinxTranslator
 
 from myst_nb._compat import findall, get_env_app
 from myst_nb.core.config import NbParserConfig
+from myst_nb.core.download import filter_notebook_for_download
 from myst_nb.core.execute import ExecutionResult, create_client
 from myst_nb.core.loggers import DEFAULT_LOG_TYPE, SphinxDocLogger
 from myst_nb.core.nb_to_tokens import nb_node_to_dict, notebook_to_tokens
@@ -192,9 +193,12 @@ class Parser(MystParser):
                 )
 
         # write final (updated) notebook to output folder (utf8 is standard encoding)
+        # (excluding any inputs/outputs removed by config or tags)
         path = env.docname.split("/")
         ipynb_path = path[:-1] + [path[-1] + ".ipynb"]
-        content = nbformat.writes(notebook).encode("utf-8")
+        content = nbformat.writes(
+            filter_notebook_for_download(notebook, nb_config)
+        ).encode("utf-8")
         nb_renderer.write_file(ipynb_path, content, overwrite=True)
 
         # write glue data to the output folder,

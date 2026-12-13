@@ -25,6 +25,7 @@ from pygments.formatters import get_formatter_by_name
 
 from myst_nb import static
 from myst_nb.core.config import NbParserConfig
+from myst_nb.core.download import filter_notebook_for_download
 from myst_nb.core.execute import create_client
 from myst_nb.core.loggers import DocutilsDocLogger  # DEFAULT_LOG_TYPE,
 from myst_nb.core.nb_to_tokens import nb_node_to_dict, notebook_to_tokens
@@ -214,7 +215,10 @@ class Parser(MystParser):
 
         if nb_config.output_folder:
             # write final (updated) notebook to output folder (utf8 is standard encoding)
-            content = nbformat.writes(notebook).encode("utf-8")
+            # (excluding any inputs/outputs removed by config or tags)
+            content = nbformat.writes(
+                filter_notebook_for_download(notebook, nb_config)
+            ).encode("utf-8")
             nb_renderer.write_file(["processed.ipynb"], content, overwrite=True)
 
             # if we are using an HTML writer, dynamically add the CSS to the output
