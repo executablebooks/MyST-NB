@@ -23,16 +23,37 @@ def coalesce_streams(outputs: list[NotebookNode]) -> list[NotebookNode]:
 
     new_outputs = []
     streams: dict[str, NotebookNode] = {}
+    # how the last chunk of each stream ended: "\n", "\r" or "" (no line ending)
+    endings: dict[str, str] = {}
     for output in outputs:
         if output["output_type"] == "stream":
-            if output["name"] in streams:
-                out = output["text"].rstrip()
+            name = output["name"]
+            text = output["text"]
+            out = text.rstrip()
+            if name in streams:
                 if out:
-                    streams[output["name"]]["text"] += f"{out}\n"
+                    stream = streams[name]
+                    if endings[name] != "\n" and (
+                        endings[name] == "\r" or out.startswith("\r")
+                    ):
+                        # a carriage return continues the current line (e.g. a
+                        # progress bar), so do not separate the chunks by a newline
+                        stream["text"] = stream["text"][:-1] + endings[name] + out
+                        stream["text"] += "\n"
+                    else:
+                        stream["text"] += f"{out}\n"
             else:
-                output["text"] = output["text"].rstrip() + "\n"
+                output["text"] = out + "\n"
                 new_outputs.append(output)
-                streams[output["name"]] = output
+                streams[name] = output
+                endings[name] = ""
+            trailing = text[len(out) :]
+            if "\n" in trailing:
+                endings[name] = "\n"
+            elif "\r" in trailing:
+                endings[name] = "\r"
+            elif out:
+                endings[name] = ""
         else:
             new_outputs.append(output)
 
