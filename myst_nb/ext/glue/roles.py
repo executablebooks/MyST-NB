@@ -75,8 +75,9 @@ class PasteTextRole(RoleBase):
     """
 
     def run(self) -> tuple[list[nodes.Node], list[nodes.system_message]]:
-        # check if we have both key:format in the key
-        key_format = self.text.rsplit(":", 1)
+        # Split off the document first so "::" cannot be mistaken for a format.
+        doc_key = self.text.split("::", 1)
+        key_format = doc_key[-1].rsplit(":", 1)
         if len(key_format) == 2:
             key, fmt_spec = key_format
         else:
@@ -84,9 +85,8 @@ class PasteTextRole(RoleBase):
             fmt_spec = "s"
 
         # check if this is a pending reference
-        doc_key = key.split("::", 1)
         if len(doc_key) == 2:
-            doc, key = doc_key
+            doc = doc_key[0]
             try:
                 ref = create_pending_glue_ref(
                     self.document,

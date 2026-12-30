@@ -121,7 +121,7 @@ class SphinxFixture:
         _path = self.app.outdir / (name + ".html")
         if not _path.exists():
             pytest.fail("html not output")
-        return bs4.BeautifulSoup(_path.read_text(), "html.parser")
+        return bs4.BeautifulSoup(_path.read_text(encoding="utf-8"), "html.parser")
 
     def get_nb(self, index=0):
         """Return the output notebook (after any execution)."""

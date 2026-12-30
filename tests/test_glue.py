@@ -115,3 +115,15 @@ def test_parser(sphinx_run, clean_doctree, file_regression):
         doctree.pformat(),
         encoding="utf-8",
     )
+
+
+@pytest.mark.sphinx_params(
+    "glue/references.md", "with_glue.ipynb", conf={"nb_execution_mode": "off"}
+)
+def test_glue_text_references(sphinx_run) -> None:
+    """Local and relative glue:text references should apply the same formatting."""
+    sphinx_run.build()
+    assert sphinx_run.warnings() == ""
+    for html in (sphinx_run.get_html(0), sphinx_run.get_html(1)):
+        pasted = html.select(".pasted-text")
+        assert [node.get_text() for node in pasted] == ["text1", "3.14", "undisplayed"]
