@@ -10,6 +10,9 @@ See the [EBP Contributing Guide](https://executablebooks.org/en/latest/contribut
 
 ## Installation
 
+The `rtd` extra for building the documentation requires Python 3.11 or later.
+On Python 3.10, omit `rtd` and install `.[code_style,testing]` instead.
+
 To install `MyST-NB` for package development (you will need a recent version of pip (>=22.0)):
 
 ```bash

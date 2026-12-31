@@ -49,35 +49,29 @@ Get Started
 :::{grid-item-card} {material-regular}`edit_note;2em` Write
 :link: authoring/intro
 :link-type: ref
+:footer: [Learn more »](authoring/intro)
 
 Mix Jupyter notebooks with text-based notebooks, Markdown and RST documents.\
 Use MyST Markdown syntax to support technical authoring features such as cross-referencing, figures, and admonitions.
-
-+++
-[Learn more »](authoring/intro)
 :::
 
 :::{grid-item-card} {material-regular}`published_with_changes;2em` Compute
 :link: execute/intro
 :link-type: ref
+:footer: [Learn more »](execute/intro)
 
 Generate dynamic outputs using Jupyter kernels, with configurable execution handling.\
 Cache execution outputs, for fast re-builds.
-
-+++
-[Learn more »](execute/intro)
 :::
 
 :::{grid-item-card} {material-regular}`preview;2em` Render
 :link: render/code-cells
 :link-type: ref
+:footer: [Learn more »](render/code-cells)
 
 Convert Jupyter execution outputs to rich embedded content.\
 Insert computed variables within the document flow.\
 Build single or collections of documents into multiple formats (HTML, PDF, ...).
-
-+++
-[Learn more »](render/code-cells)
 :::
 
 ::::
